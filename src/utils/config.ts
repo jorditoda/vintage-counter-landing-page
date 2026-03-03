@@ -1,10 +1,10 @@
 import type { TemplateConfig } from "./configType";
 
 const templateConfig: TemplateConfig = {
-  name: "Pointer Pointer",
+  name: "Vintage counter",
   seo: {
-    title: "Download Pointer Pointer",
-    description: "Pointer Pointer",
+    title: "Download Vintage counter",
+    description: "Vintage counter",
   },
   // Draws grid behind main container
   backgroundGrid: false,
@@ -49,7 +49,7 @@ const templateConfig: TemplateConfig = {
   },
   appBanner: {
     id: "app-banner",
-    title: "Download Pointer Pointer Today!",
+    title: "Download Vintage counter Today!",
     subtitle:
       "Use it for fun with your friends",
     screenshots: [
@@ -60,8 +60,8 @@ const templateConfig: TemplateConfig = {
   },
   home: {
     seo: {
-      title: "Download Pointer Pointer Mobile App",
-      description: "Download Pointer Pointer Mobile App",
+      title: "Download Vintage counter Mobile App",
+      description: "Download Vintage counter Mobile App",
     },
     testimonials: {
       id: "testimonials",
@@ -69,19 +69,19 @@ const templateConfig: TemplateConfig = {
       subtitle: "Check out a few of our customer stories",
       cards: [
         {
-          name: "Marta G.",
+          name: "Maria V.",
           comment:
-            "Esta app es exactamente lo que necesitaba. El diseño es elegante y las funcionalidades son perfectas para los que nos gusta estar al tanto de todos los detalles mientras conducimos. ¡Un 10!",
+            "This app strikes the perfect balance between vintage charm and modern design. Great features and beautiful counter styles — I can’t wait to start using it!",
         },
         {
-          name: "Carlos H.",
+          name: "James H.",
           comment:
-            "Una app muy innovadora. Es perfecta para viajes largos y para los que nos gusta tener todo bajo control en el coche. Solo echo en falta la integración con más dispositivos externos.",
+            "Count, reset, and keep going. A minimalist tool designed to make every number feel effortless.",
         },
         {
-          name: "Juan P.",
+          name: "Emily P.",
           comment:
-            "Como piloto de rally, necesito una herramienta confiable y precisa para monitorizar mi rendimiento en tiempo real. Esta app de HUD ha superado todas mis expectativas. La visualización de la velocidad y las fuerzas G es esencial durante las carreras, y me permite ajustar mi conducción al instante. La interfaz es intuitiva y no distrae durante la conducción, lo cual es crucial en los tramos más complicados. ¡Altamente recomendada para cualquier apasionado del rally!",
+            "From daily habits to big milestones, this counter helps you stay on track with style and precision.",
         },
 //         {
 //           name: "Jose R.",
@@ -117,13 +117,13 @@ const templateConfig: TemplateConfig = {
           image: "/stock/03.webp",
         },
         {
-          title: "Click anywhere in the screen",
-          subtitle: "Click anywhere in the screen, try to find the most difficult spot",
+          title: "Click the count button",
+          subtitle: "Click the count button in the screen, and just keep adding",
           image: "/screenshots/1.png",
         },
         {
-          title: "Someone Pointing your finger",
-          subtitle: "You will find an image of someone pointing where you clicked",
+          title: "Do not miss the sound",
+          subtitle: "The vintage sound follows every click.",
           image: "/screenshots/4.png",
         },
 //         {
@@ -144,20 +144,20 @@ const templateConfig: TemplateConfig = {
       id: "features",
       title: "All the information you need",
       subtitle:
-        "Elevate your lifestyle with our innovative mobile app, designed for seamless living",
+        "Keep count of everything you need.",
       cards: [
         {
-          title: "Speed 🎨",
+          title: "The number",
           subtitle:
-            "Current speed of the vehicle projected onto the windshield, allowing drivers to monitor their speed without taking their eyes off the road.",
+            "Monitor all the times something has happened",
           icon: "/3D/rocket-front-color.webp",
         },
-        {
-          title: "G Forces 🎲",
-          subtitle:
-            "real-time data on the G-forces experienced during driving, helping drivers better understand their vehicle's dynamics and performance.",
-          icon: "/3D/trophy-front-color.webp",
-        },
+ //       {
+ //         title: "G Forces 🎲",
+   //       subtitle:
+     //       "real-time data on the G-forces experienced during driving, helping drivers better understand their vehicle's dynamics and performance.",
+       //   icon: "/3D/trophy-front-color.webp",
+       // },
 //         {
 //           title: "Play and Discover 🔍",
 //           subtitle:
@@ -176,15 +176,11 @@ const templateConfig: TemplateConfig = {
       id: "faq",
       title: "Frequently Asked Questions",
       qa: [
-        {
-          question: "What is the HUD app and how does it work?",
-          answer:
-            "Our HUD (Heads-Up Display) app projects crucial information such as speed and G-forces onto your car’s windshield, allowing for safer, distraction-free driving.",
-            },
+
         {
           question: "Is the app difficult to install and set up?",
           answer:
-            "No, our app is very easy to install and set up. You just need to download it from the app store and accept location permissions.",
+            "No, our app is very easy to install and set up. You just need to download it from the app store.",
         },
         {
           question: "What devices are compatible with the app?",
@@ -196,11 +192,7 @@ const templateConfig: TemplateConfig = {
           answer:
             "No, our app is designed to be efficient and does not significantly impact your smartphone's performance.",
         },
-         {
-           question: "Do I need a special windshield to use the app?",
-           answer:
-             "No, you can use any standard windshield. Just make sure to position your smartphone properly for a clear view.",
-         },
+
          {
            question: "How can I report a problem or give feedback?",
            answer:
@@ -209,14 +201,14 @@ const templateConfig: TemplateConfig = {
           {
             question: "Does the app consume a lot of mobile data?",
             answer:
-              "he app uses minimal mobile data for certain functions. We recommend using a Wi-Fi connection for updates and initial setup.",
+              "The app uses minimal mobile data for certain functions.",
           },
       ],
     },
     header: {
-      headline: "Point everyone with Pointer Pointer",
+      headline: "Do not miss anything that counts with Vintage Counter",
       subtitle:
-        "Have fun finding all the images",
+        "Have fun!",
       screenshots: [
         "/screenshots/3.png",
         "/screenshots/2.png",
@@ -262,12 +254,12 @@ const templateConfig: TemplateConfig = {
   },
   privacyPolicy: {
     seo: {
-      title: "Privacy Policy - Pointer Pointer",
+      title: "Privacy Policy - Vintage counter",
       description: "Privacy Policy",
     },
     content: `**Privacy Policy**
 
-This privacy policy applies to the Pointer pointer app (hereby referred to as "Application") for mobile devices that was created by Jordi (hereby referred to as "Service Provider") as an Ad Supported service. This service is intended for use "AS IS".
+This privacy policy applies to the Vintage counter app (hereby referred to as "Application") for mobile devices that was created by Jordi (hereby referred to as "Service Provider") as an Ad Supported service. This service is intended for use "AS IS".
 
 **Information Collection and Use**
 
@@ -348,7 +340,7 @@ This privacy policy page was generated by [App Privacy Policy Generator](https:/
   },
   cookiesPolicy: {
     seo: {
-      title: "Cookies Policy - Pointer Pointer",
+      title: "Cookies Policy - Vintage counter",
       description: "Cookies Policy",
     },
     content: `# Cookies Policy
@@ -419,12 +411,12 @@ info@yapplic.com
   },
   termsAndConditions: {
     seo: {
-      title: "Terms and conditions - Pointer Pointer",
+      title: "Terms and conditions - Vintage counter",
       description: "Terms and conditions",
     },
     content: `**Terms & Conditions**  
 
-These terms and conditions apply to the Pointer pointer app (hereby referred to as "Application") for mobile devices that was created by Jordi (hereby referred to as "Service Provider") as an Ad Supported service.
+These terms and conditions apply to the Vintage counter app (hereby referred to as "Application") for mobile devices that was created by Jordi (hereby referred to as "Service Provider") as an Ad Supported service.
 
 Upon downloading or utilizing the Application, you are automatically agreeing to the following terms. It is strongly advised that you thoroughly read and understand these terms prior to using the Application. Unauthorized copying, modification of the Application, any part of the Application, or our trademarks is strictly prohibited. Any attempts to extract the source code of the Application, translate the Application into other languages, or create derivative versions are not permitted. All trademarks, copyrights, database rights, and other intellectual property rights related to the Application remain the property of the Service Provider.
 

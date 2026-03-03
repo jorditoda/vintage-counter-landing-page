@@ -1,6 +1,6 @@
-# Pointer Pointer Landing Page
+# Vintage Counter Landing Page
 
-**Pointer Pointer Landing Page**
+**Vintage Counter Landing Page**
 
 ## Credits
 
