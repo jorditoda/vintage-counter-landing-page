@@ -1,9 +1,20 @@
 ---
-import AppRedirectionPage from "@modules/app"
-import Layout from "Layout.astro";
-import defaultTemplateConfig from "utils/config";
+import Base from "../layouts/Base.astro";
+import { playUrl } from "../i18n";
 ---
 
-<Layout {...defaultTemplateConfig}>
-  <AppRedirectionPage client:load config={defaultTemplateConfig} />
-</Layout>
+<Base
+  title="Vintage Counter on Google Play"
+  description="Opening Vintage Counter on Google Play."
+  noindex
+>
+  <meta slot="head" http-equiv="refresh" content={`0; url=${playUrl}`} />
+  <main class="message">
+    <h1>Opening Google Play</h1>
+    <p>
+      If nothing happens, <a href={playUrl}
+        >open Vintage Counter on Google Play</a
+      >.
+    </p>
+  </main>
+</Base>

@@ -1,0 +1,67 @@
+---
+import type { Content } from "../i18n";
+import Wheels from "./Wheels.astro";
+
+interface Props {
+  t: Content;
+}
+
+const { t } = Astro.props;
+---
+
+<div class="counter" id="counter" data-count="6">
+  <p class="counter-hint">{t.tryIt}</p>
+  <div class="case">
+    <div class="window">
+      <Wheels value="0006" />
+      <p class="visually-hidden" role="status">
+        {t.countLabel}: <span id="count-text">6</span>
+      </p>
+    </div>
+    <button class="click" id="click" type="button" aria-label={t.clickLabel}
+      >CLICK</button
+    >
+    <button class="reset" id="reset" type="button">{t.reset}</button>
+  </div>
+</div>
+
+<script>
+  // Same behaviour as the app: +1 per tap, click sound, light vibration, reset.
+  const root = document.getElementById("counter")!;
+  const wheels = root.querySelector<HTMLElement>(".wheels")!;
+  const text = document.getElementById("count-text")!;
+  let count = Number(root.dataset.count);
+  let sound: HTMLAudioElement | undefined;
+
+  function render() {
+    const digits = String(count).padStart(4, "0");
+    while (wheels.children.length < digits.length)
+      wheels.append(wheels.lastElementChild!.cloneNode(true));
+    while (wheels.children.length > digits.length)
+      wheels.lastElementChild!.remove();
+
+    [...digits].forEach((digit, i) => {
+      const current = wheels.children[i].firstElementChild!;
+      if (current.textContent === digit) return;
+      const next = document.createElement("span");
+      next.textContent = digit;
+      next.className = "roll";
+      current.replaceWith(next);
+    });
+    text.textContent = String(count);
+  }
+
+  document.getElementById("click")!.addEventListener("click", () => {
+    count++;
+    render();
+    navigator.vibrate?.(10);
+    sound ??= new Audio("/click.mp3");
+    sound.currentTime = 0;
+    sound.play().catch(() => {});
+  });
+
+  document.getElementById("reset")!.addEventListener("click", () => {
+    count = 0;
+    render();
+  });
+</script>

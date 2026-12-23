@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vintagecounter.yapplic.com/sitemap-index.xml
