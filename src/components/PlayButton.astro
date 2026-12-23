@@ -1,0 +1,16 @@
+---
+import { content, playLink, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<a class="play" href={playLink(locale)}>
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
+    ><path d="M5 2.5v19l16-9.5z" fill="currentColor"></path></svg
+  >
+  {content[locale].download}
+</a>

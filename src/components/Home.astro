@@ -1,0 +1,125 @@
+---
+import { content, playUrl, type Locale } from "../i18n";
+import Base from "../layouts/Base.astro";
+import Counter from "./Counter.astro";
+import Footer from "./Footer.astro";
+import Header from "./Header.astro";
+import PlayButton from "./PlayButton.astro";
+import Wheels from "./Wheels.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = content[locale];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  name: t.appName,
+  alternateName: "Vintage Counter",
+  description: t.description,
+  inLanguage: locale,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  image: new URL("/icon-512.png", Astro.site).href,
+  operatingSystem: "Android",
+  applicationCategory: "UtilitiesApplication",
+  installUrl: playUrl,
+  sameAs: playUrl,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  author: {
+    "@type": "Organization",
+    name: "Yapplic",
+    url: "https://yapplic.com",
+  },
+};
+---
+
+<Base
+  title={t.title}
+  description={t.description}
+  locale={locale}
+  translated
+  jsonLd={jsonLd}
+>
+  <div class="hero">
+    <Header locale={locale} home />
+    <main class="hero-grid">
+      <div class="pitch">
+        <h1>{t.headline}</h1>
+        <p class="intro">{t.intro}</p>
+        <PlayButton locale={locale} />
+        <p class="note">{t.freeNote}</p>
+      </div>
+      <Counter t={t} />
+    </main>
+  </div>
+
+  <section class="uses" id="uses">
+    <h2>{t.usesTitle}</h2>
+    <ul>
+      {
+        t.uses.map((use) => (
+          <li>
+            <Wheels value={use.count} />
+            <div>
+              <h3>{use.title}</h3>
+              <p>{use.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="more">{t.usesMore}</p>
+  </section>
+
+  <section class="how" id="how">
+    <div class="phone">
+      <img
+        src="/app-screenshot.webp"
+        alt={t.screenshotAlt}
+        width="600"
+        height="1347"
+        loading="lazy"
+      />
+    </div>
+    <div class="steps">
+      <h2>{t.howTitle}</h2>
+      <dl>
+        {
+          t.how.map((step) => (
+            <div>
+              <dt>{step.title}</dt>
+              <dd>{step.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>{t.faqTitle}</h2>
+    <dl>
+      {
+        t.faq.map(({ q, a }) => (
+          <div>
+            <dt>{q}</dt>
+            <dd>{a}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="closing">
+    <div>
+      <h2>{t.closingTitle}</h2>
+      <p>{t.closingText}</p>
+    </div>
+    <PlayButton locale={locale} />
+  </section>
+
+  <Footer locale={locale} />
+</Base>

@@ -1,0 +1,21 @@
+---
+import { contactEmail, content, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { footer } = content[Astro.props.locale];
+const yapplic = `https://yapplic.com/${Astro.props.locale === "en" ? "" : `${Astro.props.locale}/`}`;
+---
+
+<footer class="bottom">
+  <p>© {new Date().getFullYear()} Yapplic</p>
+  <nav>
+    <a href={yapplic}>{footer.more}</a>
+    <a href="/privacy-policy/">{footer.privacy}</a>
+    <a href="/terms-and-conditions/">{footer.terms}</a>
+    <a href="/cookies-policy/">{footer.cookies}</a>
+    <a href={`mailto:${contactEmail}`}>{footer.contact}</a>
+  </nav>
+</footer>

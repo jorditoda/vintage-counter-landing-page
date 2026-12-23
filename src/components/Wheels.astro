@@ -1,0 +1,15 @@
+---
+interface Props {
+  value: string;
+}
+---
+
+<span class="wheels" aria-hidden="true">
+  {
+    [...Astro.props.value].map((digit) => (
+      <span class="wheel">
+        <span>{digit}</span>
+      </span>
+    ))
+  }
+</span>

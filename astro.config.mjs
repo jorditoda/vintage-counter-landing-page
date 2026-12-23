@@ -1,17 +1,16 @@
 import { defineConfig } from "astro/config";
-import react from "@astrojs/react";
-import tailwind from "@astrojs/tailwind";
+import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  vite: {
-    css: {
-      preprocessorOptions: {
-        scss: {
-          api: "modern-compiler",
-        },
+  site: "https://vintagecounter.yapplic.com",
+  integrations: [
+    sitemap({
+      filter: (page) => !page.endsWith("/app/"),
+      i18n: {
+        defaultLocale: "en",
+        locales: { en: "en", es: "es", ca: "ca" },
       },
-    },
-  },
-  integrations: [react(), tailwind()],
+    }),
+  ],
 });

@@ -1,0 +1,39 @@
+---
+import { content, homePath, localeNames, locales, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+  home?: boolean;
+}
+
+const { locale, home = false } = Astro.props;
+const t = content[locale];
+const base = home ? "" : homePath(locale);
+---
+
+<header class="top">
+  <a class="brand" href={homePath(locale)}>
+    <img src="/favicon.png" alt="" width="40" height="40" />
+    Vintage Counter
+  </a>
+  <nav class="sections">
+    <a href={`${base}#uses`}>{t.nav.uses}</a>
+    <a href={`${base}#how`}>{t.nav.how}</a>
+    <a href={`${base}#faq`}>{t.nav.faq}</a>
+  </nav>
+  <nav class="languages" aria-label={t.languageLabel}>
+    {
+      locales.map((l) => (
+        <a
+          href={homePath(l)}
+          hreflang={l}
+          lang={l}
+          aria-label={localeNames[l]}
+          aria-current={home && l === locale ? "page" : undefined}
+        >
+          {l.toUpperCase()}
+        </a>
+      ))
+    }
+  </nav>
+</header>

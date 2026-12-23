@@ -1,14 +1,21 @@
 # Vintage Counter Landing Page
 
-**Vintage Counter Landing Page**
+Landing page for the [Vintage Counter](https://play.google.com/store/apps/details?id=com.yapplic.vintage_counter) Android app, at https://vintagecounter.yapplic.com. Built with Astro.
 
-## Credits
+- Texts in English, Spanish and Catalan: `src/i18n/index.ts`
+- Home page: `src/components/Home.astro`
+- Legal pages: `src/pages/*.md`
 
-- [Automatic App Landing Page Repository](https://github.com/sofiyevsr/mobile-app-landing-template)
+## Develop
 
-## License
-[MIT License](LICENSE)
+```sh
+pnpm install
+pnpm dev
+```
 
 ## Deploy
 
-npm start
+Every push to `master` builds the site and publishes it to GitHub Pages.
+
+## License
+[MIT License](LICENSE)
