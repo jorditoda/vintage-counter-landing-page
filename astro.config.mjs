@@ -3,6 +3,8 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
+  // Keep the spaces between inline elements, as Astro 4 did.
+  compressHTML: true,
   site: "https://vintagecounter.yapplic.com",
   integrations: [
     sitemap({
