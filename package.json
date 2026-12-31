@@ -16,7 +16,7 @@
     "@astrojs/sitemap": "3.2.1",
     "@fontsource/barlow": "^5.0.0",
     "@fontsource/rokkitt": "^5.0.0",
-    "astro": "^4.16.7"
+    "astro": "^7.4.7"
   },
   "devDependencies": {
     "prettier": "^3.2.5",
